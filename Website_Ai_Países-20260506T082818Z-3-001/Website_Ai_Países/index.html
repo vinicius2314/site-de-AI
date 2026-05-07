@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Países Candidatos à UE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="intro-active">
+    <section class="intro-screen" id="introScreen" aria-label="Tela de abertura">
+        <div class="intro-content">
+            <p class="intro-kicker">União Europeia</p>
+            <h1>Países Candidatos</h1>
+            <p>Explore Moldávia, Turquia e Ucrânia com transições visuais imersivas.</p>
+            <button id="enterSiteBtn" type="button">Entrar no site</button>
+        </div>
+    </section>
+    <main class="app-shell">
+        <section class="app-window">
+            <div class="backdrop-bg" id="mainBg"></div>
+            <div class="mask-transition" id="maskTransition" aria-hidden="true">
+                <div class="mask-half mask-left" id="maskLeft"></div>
+                <div class="mask-half mask-right" id="maskRight"></div>
+            </div>
+            <div class="ambient-glow" aria-hidden="true"></div>
+            <div class="grain-layer" aria-hidden="true"></div>
+            <div class="bg-overlay" id="bgOverlay"></div>
+
+            <header class="topbar">
+                <span class="brand">EU CANDIDATES</span>
+                <div class="nav-tools">
+                    <span class="counter"><span id="currentSlide">1</span> / 3</span>
+                    <button class="nav-btn" id="quizBtn" type="button">QUIZ</button>
+                    <button class="nav-btn" id="prevBtn" type="button">PREV</button>
+                    <button class="nav-btn" id="nextBtn" type="button">NEXT</button>
+                </div>
+            </header>
+
+            <div class="title-area">
+                <div class="country-flag">
+                    <img id="countryFlag" src="https://flagcdn.com/w80/md.png" alt="Bandeira da Moldávia">
+                </div>
+                <h1 class="country-title" id="countryTitle">MOLDÁVIA</h1>
+                <p class="country-meta" id="countryMeta">Capital: Chisinau · Europa de Leste</p>
+                <div class="country-facts" id="countryFacts"></div>
+                <button class="explore-btn" id="exploreBtn" type="button">Explore More</button>
+            </div>
+
+            <aside class="info-panel" id="infoPanel" aria-hidden="true">
+                <button class="close-panel" id="closePanel" type="button" aria-label="Fechar painel">×</button>
+                <h2 class="panel-title" id="panelCountry">MOLDÁVIA</h2>
+                <p class="panel-subtitle"><img id="panelFlag" src="https://flagcdn.com/w40/md.png" alt="Bandeira"> <span id="panelSubtitle">Capital: Chisinau</span></p>
+                <div class="panel-content" id="panelContent"></div>
+            </aside>
+
+            <aside class="quiz-panel" id="quizPanel" aria-hidden="true">
+                <button class="close-panel" id="closeQuizPanel" type="button" aria-label="Fechar quiz">×</button>
+                <h2 class="panel-title">Quiz dos Países</h2>
+                <p class="panel-subtitle" id="quizMeta">Pergunta 1 de 5</p>
+                <div class="quiz-content">
+                    <h3 class="quiz-question" id="quizQuestion"></h3>
+                    <div class="quiz-options" id="quizOptions"></div>
+                    <p class="quiz-feedback" id="quizFeedback"></p>
+                    <div class="quiz-footer">
+                        <span id="quizScore">Pontuação: 0</span>
+                        <button class="explore-btn" id="quizNextBtn" type="button">Próxima</button>
+                    </div>
+                </div>
+            </aside>
+
+            <nav class="dot-nav" aria-label="Navegação de países">
+                <button class="dot active" data-index="0" aria-label="Moldávia"></button>
+                <button class="dot" data-index="1" aria-label="Turquia"></button>
+                <button class="dot" data-index="2" aria-label="Ucrânia"></button>
+            </nav>
+        </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
